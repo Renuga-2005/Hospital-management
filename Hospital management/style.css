@@ -1,0 +1,55 @@
+
+/* Login Box */
+.login-box {
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  width: 300px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+/* Heading */
+.login-box h2 {
+  margin-bottom: 20px;
+  color: #006666;
+}
+
+/* Input Fields */
+.login-box input {
+  width: 90%;
+  padding: 10px;
+  margin: 8px 0;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  outline: none;
+}
+
+/* Button */
+.login-box button {
+  width: 100%;
+  padding: 10px;
+  background-color: #006666;
+  border: none;
+  color: white;
+  font-size: 16px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+/* Hover Effect */
+.login-box button:hover {
+  background-color: #004d4d;
+}
+
+/* Center the login box */
+/* Center the login box */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #008080; /* Teal background */
+  display: flex;
+  justify-content: center;   /* Horizontal center */
+  align-items: center;       /* Vertical center */
+  height: 100vh;             /* Full screen height */
+  margin: 0;                 /* Remove default margin */
+}

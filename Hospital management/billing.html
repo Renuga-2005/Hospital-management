@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Billing Management</title>
+  <link rel="stylesheet" href="billing.css">
+</head>
+<body>
+ <header>
+  <div class="header-content">
+    <img src="../Hospital management/assest/logo.jpg" alt="Hospital Logo" class="logo-img">
+    <h1>ABC Hospital</h1>
+  </div>
+</header>
+  <!-- Back to Home Button -->
+  <div class="back-home">
+    <a href="index.html">← Back to Home</a>
+  </div>
+
+  <!-- Billing Form -->
+  <section class="form-section">
+    <h2>Generate Bill</h2>
+    <form id="billingForm">
+      <input type="hidden" id="editIndex">
+
+      <label>Bill ID:</label>
+      <input type="text" id="billId" required>
+
+      <label>Patient Name:</label>
+      <input type="text" id="patientName" required>
+
+      <label>Doctor Name:</label>
+      <input type="text" id="doctorName" required>
+
+      <label>Treatment Details:</label>
+      <input type="text" id="treatment" required>
+
+      <label>Total Amount:</label>
+      <input type="number" id="amount" required>
+
+      <label>Status:</label>
+      <select id="status">
+        <option value="Unpaid">Unpaid</option>
+        <option value="Paid">Paid</option>
+      </select>
+
+      <button type="submit">Save Bill</button>
+    </form>
+  </section>
+
+  <!-- Search -->
+  <div class="search-bar">
+    <label>Search Bill:</label>
+    <input type="text" id="searchBox" onkeyup="searchBill()" placeholder="Search by Bill ID or Name">
+  </div>
+
+  <!-- Billing Table -->
+  <section class="table-section">
+    <h2>Billing Records</h2>
+    <table id="billingTable" border="1">
+      <tr>
+        <th>Bill ID</th>
+        <th>Patient Name</th>
+        <th>Doctor</th>
+        <th>Treatment</th>
+        <th>Amount</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </table>
+  </section>
+
+  <!-- Script -->
+  <script>
+    document.getElementById("billingForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      let billId = document.getElementById("billId").value;
+      let patientName = document.getElementById("patientName").value;
+      let doctorName = document.getElementById("doctorName").value;
+      let treatment = document.getElementById("treatment").value;
+      let amount = document.getElementById("amount").value;
+      let status = document.getElementById("status").value;
+      let editIndex = document.getElementById("editIndex").value;
+
+      if (editIndex) {
+        let row = document.getElementById(editIndex);
+        row.cells[0].innerText = billId;
+        row.cells[1].innerText = patientName;
+        row.cells[2].innerText = doctorName;
+        row.cells[3].innerText = treatment;
+        row.cells[4].innerText = amount;
+        row.cells[5].innerText = status;
+        document.getElementById("editIndex").value = "";
+      } else {
+        let table = document.getElementById("billingTable");
+        let row = table.insertRow();
+        row.id = "row-" + billId;
+
+        row.insertCell(0).innerText = billId;
+        row.insertCell(1).innerText = patientName;
+        row.insertCell(2).innerText = doctorName;
+        row.insertCell(3).innerText = treatment;
+        row.insertCell(4).innerText = amount;
+        row.insertCell(5).innerText = status;
+
+        let actionsCell = row.insertCell(6);
+        actionsCell.innerHTML = `
+          <button onclick="editBill('${row.id}')">Edit</button>
+          <button onclick="deleteBill('${row.id}')">Delete</button>
+        `;
+      }
+
+      document.getElementById("billingForm").reset();
+    });
+
+    function deleteBill(rowId) {
+      document.getElementById(rowId).remove();
+    }
+
+    function editBill(rowId) {
+      let row = document.getElementById(rowId);
+      document.getElementById("billId").value = row.cells[0].innerText;
+      document.getElementById("patientName").value = row.cells[1].innerText;
+      document.getElementById("doctorName").value = row.cells[2].innerText;
+      document.getElementById("treatment").value = row.cells[3].innerText;
+      document.getElementById("amount").value = row.cells[4].innerText;
+      document.getElementById("status").value = row.cells[5].innerText;
+      document.getElementById("editIndex").value = row.id;
+    }
+
+    function searchBill() {
+      let input = document.getElementById("searchBox").value.toUpperCase();
+      let table = document.getElementById("billingTable");
+      let rows = table.getElementsByTagName("tr");
+
+      for (let i = 1; i < rows.length; i++) {
+        let billCell = rows[i].cells[0];
+        let nameCell = rows[i].cells[1];
+        if (billCell && nameCell) {
+          let billText = billCell.textContent || billCell.innerText;
+          let nameText = nameCell.textContent || nameCell.innerText;
+          if (billText.toUpperCase().indexOf(input) > -1 || nameText.toUpperCase().indexOf(input) > -1) {
+            rows[i].style.display = "";
+          } else {
+            rows[i].style.display = "none";
+          }
+        }
+      }
+    }
+  </script>
+</body>
+</html>

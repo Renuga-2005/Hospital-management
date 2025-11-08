@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Appointment Management</title>
+  <link rel="stylesheet" href="appointment.css">
+</head>
+<body>
+  <header>
+    <img src="../Hospital management/assest/logo.jpg" alt="Hospital Logo" class="logo">
+    <h1>ABC Hospital</h1>
+  </header>
+
+  <!-- Back to Home Button -->
+  <div class="back-home">
+    <a href="index.html">← Back to Home</a>
+  </div>
+
+  <!-- Appointment Form -->
+  <section class="form-section">
+    <h2>Book an Appointment</h2>
+    <form id="appointmentForm">
+      <input type="hidden" id="editIndex">
+
+      <label>Patient Name:</label>
+      <input type="text" id="patientName" required>
+
+      <label>Select Doctor:</label>
+      <select id="doctor" required>
+        <option value="">-- Select Doctor --</option>
+        <option value="Dr. John Smith">Dr. John Smith</option>
+        <option value="Dr. Sarah Lee">Dr. Sarah Lee</option>
+        <option value="Dr. Raj Kumar">Dr. Raj Kumar</option>
+      </select>
+
+      <label>Date:</label>
+      <input type="date" id="date" required>
+
+      <label>Time:</label>
+      <input type="time" id="time" required>
+
+      <label>Reason:</label>
+      <input type="text" id="reason" placeholder="Reason for Visit">
+
+      <label>Status:</label>
+      <select id="status">
+        <option value="Pending">Pending</option>
+        <option value="Confirmed">Confirmed</option>
+        <option value="Completed">Completed</option>
+      </select>
+
+      <button type="submit">Save Appointment</button>
+    </form>
+  </section>
+
+  <!-- Search -->
+  <div class="search-bar">
+    <label>Search Appointment:</label>
+    <input type="text" id="searchBox" onkeyup="searchAppointment()" placeholder="Search by ID or Name">
+  </div>
+
+  <!-- Appointment Table -->
+  <section class="table-section">
+    <h2>Upcoming Appointments</h2>
+    <table id="appointmentTable" border="1">
+      <tr>
+        <th>ID</th>
+        <th>Patient Name</th>
+        <th>Doctor</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Reason</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </table>
+  </section>
+
+  <!-- Script -->
+  <script>
+    let appointmentCount = 0;
+
+    document.getElementById("appointmentForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      let patientName = document.getElementById("patientName").value;
+      let doctor = document.getElementById("doctor").value;
+      let date = document.getElementById("date").value;
+      let time = document.getElementById("time").value;
+      let reason = document.getElementById("reason").value;
+      let status = document.getElementById("status").value;
+      let editIndex = document.getElementById("editIndex").value;
+
+      if (editIndex) {
+        let row = document.getElementById(editIndex);
+        row.cells[1].innerText = patientName;
+        row.cells[2].innerText = doctor;
+        row.cells[3].innerText = date;
+        row.cells[4].innerText = time;
+        row.cells[5].innerText = reason;
+        row.cells[6].innerText = status;
+        document.getElementById("editIndex").value = "";
+      } else {
+        appointmentCount++;
+        let table = document.getElementById("appointmentTable");
+        let row = table.insertRow();
+        row.id = "row-" + appointmentCount;
+
+        row.insertCell(0).innerText = "A" + appointmentCount.toString().padStart(3, "0");
+        row.insertCell(1).innerText = patientName;
+        row.insertCell(2).innerText = doctor;
+        row.insertCell(3).innerText = date;
+        row.insertCell(4).innerText = time;
+        row.insertCell(5).innerText = reason;
+        row.insertCell(6).innerText = status;
+
+        let actionsCell = row.insertCell(7);
+        actionsCell.innerHTML = `
+          <button onclick="editAppointment('${row.id}')">Edit</button>
+          <button onclick="deleteAppointment('${row.id}')">Delete</button>
+        `;
+      }
+
+      document.getElementById("appointmentForm").reset();
+    });
+
+    function deleteAppointment(rowId) {
+      document.getElementById(rowId).remove();
+    }
+
+    function editAppointment(rowId) {
+      let row = document.getElementById(rowId);
+      document.getElementById("patientName").value = row.cells[1].innerText;
+      document.getElementById("doctor").value = row.cells[2].innerText;
+      document.getElementById("date").value = row.cells[3].innerText;
+      document.getElementById("time").value = row.cells[4].innerText;
+      document.getElementById("reason").value = row.cells[5].innerText;
+      document.getElementById("status").value = row.cells[6].innerText;
+      document.getElementById("editIndex").value = row.id;
+    }
+
+    function searchAppointment() {
+      let input = document.getElementById("searchBox").value.toUpperCase();
+      let table = document.getElementById("appointmentTable");
+      let rows = table.getElementsByTagName("tr");
+
+      for (let i = 1; i < rows.length; i++) {
+        let idCell = rows[i].cells[0];
+        let nameCell = rows[i].cells[1];
+        if (idCell && nameCell) {
+          let idText = idCell.textContent || idCell.innerText;
+          let nameText = nameCell.textContent || nameCell.innerText;
+          if (idText.toUpperCase().indexOf(input) > -1 || nameText.toUpperCase().indexOf(input) > -1) {
+            rows[i].style.display = "";
+          } else {
+            rows[i].style.display = "none";
+          }
+        }
+      }
+    }
+  </script>
+</body>
+</html>

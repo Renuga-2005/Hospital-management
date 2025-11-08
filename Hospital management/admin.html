@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - ABC Hospital</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-content">
+      <img src="../Hospital management/assest/logo.jpg" alt="Hospital Logo" class="logo-img">
+      <h1>ABC Hospital</h1>
+    </div>
+  </header>
+
+  <!-- Sidebar -->
+  <nav class="sidebar">
+    <ul>
+      <li><a href="patient.html">Patient Management</a></li>
+      <li><a href="doctor.html">Doctor Management</a></li>
+      <li><a href="appointments.html">Appointments</a></li>
+      <li><a href="billing.html">Billing & Payments</a></li>
+      <li><a href="index.html" class="logout">Logout</a></li>
+    </ul>
+  </nav>
+
+  <!-- Dashboard -->
+  <main class="dashboard">
+    <h2>Quick Status</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>👩‍⚕️ Patients</h3>
+        <p id="patients-count">150</p>
+      </div>
+      <div class="card">
+        <h3>🧑‍⚕️ Doctors</h3>
+        <p id="doctors-count">25</p>
+      </div>
+      <div class="card">
+        <h3>📅 Appointments Today</h3>
+        <p id="appointments-count">20</p>
+      </div>
+      <div class="card">
+        <h3>💰 Pending Bills</h3>
+        <p id="bills-count">₹35,000</p>
+      </div>
+    </div>
+
+</body>
+</html>

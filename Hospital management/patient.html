@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patient Management - ABC Hospital</title>
+  <link rel="stylesheet" href="patient.css">
+  <style>
+    /* 🔍 Fixed Search Bar Style */
+    .search-bar {
+      position: sticky;
+      top: 0;
+      background: #fff;
+      padding: 10px;
+      border-bottom: 2px solid #0077cc;
+      text-align: center;
+      z-index: 1000;
+    }
+
+    .search-bar input {
+      width: 60%;
+      padding: 10px;
+      font-size: 16px;
+      border: 2px solid #0077cc;
+      border-radius: 5px;
+      outline: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+  <div class="header-content">
+    <img src="../Hospital management/assest/logo.jpg" alt="Hospital Logo" class="logo-img">
+    <h1>ABC Hospital</h1>
+  </div>
+</header>
+<!-- Back to Home Button -->
+<div class="back-home">
+  <a href="index.html">← Back to Home</a>
+</div>
+
+
+  <!-- Registration Form -->
+  <section class="form-section">
+    <h2>Patient Registration</h2>
+    <form id="patientForm">
+      <input type="hidden" id="editIndex">
+
+      <label>Patient Name:</label>
+      <input type="text" id="name" placeholder="Enter patient name" required>
+
+      <label>Age:</label>
+      <input type="number" id="age" placeholder="Enter age" required>
+
+      <label>Gender:</label>
+      <select id="gender">
+        <option>Male</option>
+        <option>Female</option>
+        <option>Other</option>
+      </select>
+
+      <label>Contact Number:</label>
+      <input type="text" id="contact" placeholder="Enter contact number" required>
+
+      <label>Address:</label>
+      <textarea id="address" placeholder="Enter address"></textarea>
+
+      <label>Blood Group:</label>
+      <select id="bloodGroup">
+        <option>A+</option>
+        <option>A-</option>
+        <option>B+</option>
+        <option>B-</option>
+        <option>O+</option>
+        <option>O-</option>
+        <option>AB+</option>
+        <option>AB-</option>
+      </select>
+
+      <button type="submit">Register / Update Patient</button>
+    </form>
+  </section>
+
+  <!-- Patient List -->
+  <section class="list-section">
+    <h2>Patient List</h2>
+
+    <!-- 🔍 Fixed Search Box -->
+    <div class="search-bar">
+      <input type="text" id="searchBox" placeholder="Search by ID or Name" onkeyup="searchPatient()">
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Patient ID</th>
+          <th>Name</th>
+          <th>Age</th>
+          <th>Gender</th>
+          <th>Contact</th>
+          <th>Blood Group</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="patientTable">
+        <!-- New patients will be added here -->
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Script -->
+  <script>
+    let patientCount = 0;
+
+    document.getElementById("patientForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      let name = document.getElementById("name").value;
+      let age = document.getElementById("age").value;
+      let gender = document.getElementById("gender").value;
+      let contact = document.getElementById("contact").value;
+      let bloodGroup = document.getElementById("bloodGroup").value;
+      let editIndex = document.getElementById("editIndex").value;
+
+      if (editIndex) {
+        let row = document.getElementById(editIndex);
+        row.cells[1].innerText = name;
+        row.cells[2].innerText = age;
+        row.cells[3].innerText = gender;
+        row.cells[4].innerText = contact;
+        row.cells[5].innerText = bloodGroup;
+        document.getElementById("editIndex").value = "";
+      } else {
+        patientCount++;
+        let table = document.getElementById("patientTable");
+        let row = table.insertRow();
+        row.id = "row-" + patientCount;
+
+        row.insertCell(0).innerText = "P" + patientCount.toString().padStart(3, "0");
+        row.insertCell(1).innerText = name;
+        row.insertCell(2).innerText = age;
+        row.insertCell(3).innerText = gender;
+        row.insertCell(4).innerText = contact;
+        row.insertCell(5).innerText = bloodGroup;
+
+        let actionsCell = row.insertCell(6);
+        actionsCell.innerHTML = `
+          <button onclick="editPatient('${row.id}')">Edit</button>
+          <button onclick="deletePatient('${row.id}')">Delete</button>
+        `;
+      }
+
+      document.getElementById("patientForm").reset();
+    });
+
+    function deletePatient(rowId) {
+      document.getElementById(rowId).remove();
+    }
+
+    function editPatient(rowId) {
+      let row = document.getElementById(rowId);
+      document.getElementById("name").value = row.cells[1].innerText;
+      document.getElementById("age").value = row.cells[2].innerText;
+      document.getElementById("gender").value = row.cells[3].innerText;
+      document.getElementById("contact").value = row.cells[4].innerText;
+      document.getElementById("bloodGroup").value = row.cells[5].innerText;
+      document.getElementById("editIndex").value = row.id;
+    }
+
+    function searchPatient() {
+      let input = document.getElementById("searchBox").value.toUpperCase();
+      let table = document.getElementById("patientTable");
+      let rows = table.getElementsByTagName("tr");
+
+      for (let i = 0; i < rows.length; i++) {
+        let idCell = rows[i].cells[0];
+        let nameCell = rows[i].cells[1];
+        if (idCell && nameCell) {
+          let idText = idCell.textContent || idCell.innerText;
+          let nameText = nameCell.textContent || nameCell.innerText;
+          if (idText.toUpperCase().indexOf(input) > -1 || nameText.toUpperCase().indexOf(input) > -1) {
+            rows[i].style.display = "";
+          } else {
+            rows[i].style.display = "none";
+          }
+        }
+      }
+    }
+  </script>
+    <header>
+  
+</header>
+
+
+
+</body>
+</html>

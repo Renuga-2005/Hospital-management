@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doctor Management - ABC Hospital</title>
+  <link rel="stylesheet" href="docter.css">
+  
+
+  <header>
+    <div class="header-content">
+      <img src="../Hospital management/assest/logo.jpg" alt="Hospital Logo" class="logo-img">
+      <h1>ABC Hospital</h1>
+    </div>
+  </header>
+
+  <!-- Back to Home Button -->
+  <div class="back-home">
+    <a href="index.html">← Back to Home</a>
+  </div>
+  <!-- Doctor Registration Form -->
+  <section class="form-section">
+    <h2>Doctor Registration</h2>
+    <form id="doctorForm">
+      <input type="hidden" id="editDoctorIndex">
+
+      <label>Doctor Name:</label>
+      <input type="text" id="doctorName" placeholder="Enter doctor name" required>
+
+      <label>Specialization:</label>
+      <input type="text" id="specialization" placeholder="E.g. Cardiologist" required>
+
+      <label>Experience (Years):</label>
+      <input type="number" id="experience" placeholder="Enter years of experience" required>
+
+      <label>Contact Number:</label>
+      <input type="text" id="doctorContact" placeholder="Enter contact number" required>
+
+      <label>Availability:</label>
+      <select id="availability">
+        <option>Morning</option>
+        <option>Afternoon</option>
+        <option>Evening</option>
+        <option>Full Day</option>
+      </select>
+
+      <button type="submit">Register / Update Doctor</button>
+    </form>
+  </section>
+
+  <!-- Doctor List -->
+  <section class="list-section">
+    <h2>Doctor List</h2>
+
+    <div class="search-bar">
+      <input type="text" id="searchDoctorBox" placeholder="Search by Name or Specialization" onkeyup="searchDoctor()">
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Doctor ID</th>
+          <th>Name</th>
+          <th>Specialization</th>
+          <th>Experience</th>
+          <th>Contact</th>
+          <th>Availability</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="doctorTable">
+        <!-- New doctors will be added here -->
+      </tbody>
+    </table>
+  </section>
+
+  <script>
+    let doctorCount = 0;
+
+    document.getElementById("doctorForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      let name = document.getElementById("doctorName").value;
+      let specialization = document.getElementById("specialization").value;
+      let experience = document.getElementById("experience").value;
+      let contact = document.getElementById("doctorContact").value;
+      let availability = document.getElementById("availability").value;
+      let editDoctorIndex = document.getElementById("editDoctorIndex").value;
+
+      if (editDoctorIndex) {
+        let row = document.getElementById(editDoctorIndex);
+        row.cells[1].innerText = name;
+        row.cells[2].innerText = specialization;
+        row.cells[3].innerText = experience + " yrs";
+        row.cells[4].innerText = contact;
+        row.cells[5].innerText = availability;
+        document.getElementById("editDoctorIndex").value = "";
+      } else {
+        doctorCount++;
+        let table = document.getElementById("doctorTable");
+        let row = table.insertRow();
+        row.id = "doctor-" + doctorCount;
+
+        row.insertCell(0).innerText = "D" + doctorCount.toString().padStart(3, "0");
+        row.insertCell(1).innerText = name;
+        row.insertCell(2).innerText = specialization;
+        row.insertCell(3).innerText = experience + " yrs";
+        row.insertCell(4).innerText = contact;
+        row.insertCell(5).innerText = availability;
+
+        let actionsCell = row.insertCell(6);
+        actionsCell.innerHTML = `
+          <button class="btn-edit" onclick="editDoctor('${row.id}')">Edit</button>
+          <button class="btn-delete" onclick="deleteDoctor('${row.id}')">Delete</button>
+        `;
+      }
+
+      document.getElementById("doctorForm").reset();
+    });
+
+    function deleteDoctor(rowId) {
+      document.getElementById(rowId).remove();
+    }
+
+    function editDoctor(rowId) {
+      let row = document.getElementById(rowId);
+      document.getElementById("doctorName").value = row.cells[1].innerText;
+      document.getElementById("specialization").value = row.cells[2].innerText;
+      document.getElementById("experience").value = row.cells[3].innerText.replace(" yrs","");
+      document.getElementById("doctorContact").value = row.cells[4].innerText;
+      document.getElementById("availability").value = row.cells[5].innerText;
+      document.getElementById("editDoctorIndex").value = row.id;
+    }
+
+    function searchDoctor() {
+      let input = document.getElementById("searchDoctorBox").value.toUpperCase();
+      let table = document.getElementById("doctorTable");
+      let rows = table.getElementsByTagName("tr");
+
+      for (let i = 0; i < rows.length; i++) {
+        let nameCell = rows[i].cells[1];
+        let specCell = rows[i].cells[2];
+        if (nameCell && specCell) {
+          let nameText = nameCell.textContent || nameCell.innerText;
+          let specText = specCell.textContent || specCell.innerText;
+          if (nameText.toUpperCase().indexOf(input) > -1 || specText.toUpperCase().indexOf(input) > -1) {
+            rows[i].style.display = "";
+          } else {
+            rows[i].style.display = "none";
+          }
+        }
+      }
+    }
+  </script>
+ 
+</header>
+</body>
+</html>

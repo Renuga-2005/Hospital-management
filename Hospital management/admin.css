@@ -1,0 +1,128 @@
+/* Reset & Base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background-color: #ffffff; /* White background */
+  color: #333;
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Header */
+header {
+  width: 100%;
+  background: linear-gradient(135deg, #008080, #20b2aa); /* Teal gradient */
+  color: white;
+  padding: 15px 30px;
+  text-align: center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: center; /* center hospital name */
+  gap: 15px;
+}
+
+.logo-img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%; /* round logo */
+  object-fit: cover;
+}
+
+.header-content h1 {
+  font-size: 26px;
+  font-weight: bold;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 220px;
+  background-color: #f4f9ff;
+  padding: 80px 20px 20px; /* space for fixed header */
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  border-right: 1px solid #ddd;
+}
+
+.sidebar ul {
+  list-style: none;
+}
+
+.sidebar ul li {
+  margin: 15px 0;
+}
+
+.sidebar ul li a {
+  text-decoration: none;
+  color: #008080;
+  font-weight: bold;
+  display: block;
+  padding: 10px;
+  border-radius: 6px;
+  transition: 0.3s;
+}
+
+.sidebar ul li a:hover {
+  background: linear-gradient(to right, #008080, #20b2aa);
+  color: white;
+}
+
+.sidebar ul li a.logout {
+  color: red;
+  font-weight: bold;
+}
+
+/* Dashboard Content */
+.dashboard {
+  margin-left: 240px; /* space for sidebar */
+  padding: 100px 30px 30px; /* space for header */
+  flex: 1;
+}
+
+.dashboard h2 {
+  color: #008080;
+  margin-bottom: 20px;
+}
+
+/* Cards */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: scale(1.05);
+}
+
+.card h3 {
+  color: #008080;
+  margin-bottom: 10px;
+}
+
+.card p {
+  font-size: 14px;
+  color: #555;
+}
